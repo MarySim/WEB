@@ -106,6 +106,53 @@ $(document).ready(function() {
         $('html, body').stop(true).animate({ scrollTop: 0 }, 600);
     });
 
+    const $carousel = $('.skills-carousel');
+    const $skillsTrack = $('#skills-track');
+    const $pauseCarousel = $('#skills-pause');
+    let carouselPaused = false;
+
+    function moveSkills(direction) {
+        if ($skillsTrack.is(':animated')) {
+            return;
+        }
+
+        const $firstCard = $skillsTrack.children().first();
+        const step = $firstCard.outerWidth() + parseFloat($skillsTrack.css('column-gap'));
+
+        if (direction === 'next') {
+            $skillsTrack.animate({ scrollLeft: step }, 400, function() {
+                $firstCard.appendTo($skillsTrack);
+                $skillsTrack.scrollLeft(0);
+            });
+        } else {
+            $skillsTrack.children().last().prependTo($skillsTrack);
+            $skillsTrack.scrollLeft(step).animate({ scrollLeft: 0 }, 400);
+        }
+    }
+
+    $('#skills-next').on('click', function() {
+        moveSkills('next');
+    });
+
+    $('#skills-prev').on('click', function() {
+        moveSkills('prev');
+    });
+
+    $pauseCarousel.on('click', function() {
+        carouselPaused = !carouselPaused;
+        $pauseCarousel.text(carouselPaused ? 'Продолжить' : 'Пауза');
+    });
+
+    $window.on('resize', function() {
+        $skillsTrack.stop(true, true).scrollLeft(0);
+    });
+
+    setInterval(function() {
+        if (!carouselPaused && !$carousel[0].matches(':hover') && !$carousel[0].contains(document.activeElement)) {
+            moveSkills('next');
+        }
+    }, 5000);
+
     const $modal = $('#contactModal');
     const $openBtn = $('#openModalBtn');
     const $closeBtn = $modal.find('.close-btn');

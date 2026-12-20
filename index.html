@@ -41,18 +41,25 @@
 
         <section class="block skills" id="skills">
             <h2>Мои навыки</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>Frontend</h3>
-                    <p>HTML5, CSS3, JavaScript (ES6+), React, TypeScript, BEM, Flexbox, Grid</p>
+            <div class="skills-carousel" role="group" aria-label="Карусель навыков">
+                <div class="skills-grid" id="skills-track">
+                    <div class="skill-card">
+                        <h3>Frontend</h3>
+                        <p>HTML5, CSS3, JavaScript (ES6+), React, TypeScript, BEM, Flexbox, Grid</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Инструменты & БД</h3>
+                        <p>Git, GitHub, VS Code, MongoDB, NoSQL, REST API</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Принципы разработки</h3>
+                        <p>SOLID, DRY, KISS, YAGNI, семантическая верстка</p>
+                    </div>
                 </div>
-                <div class="skill-card">
-                    <h3>Инструменты & БД</h3>
-                    <p>Git, GitHub, VS Code, MongoDB, NoSQL, REST API</p>
-                </div>
-                <div class="skill-card">
-                    <h3>Принципы разработки</h3>
-                    <p>SOLID, DRY, KISS, YAGNI, семантическая верстка</p>
+                <div class="carousel-controls">
+                    <button type="button" class="carousel-btn" id="skills-prev" aria-label="Предыдущий навык" aria-controls="skills-track">←</button>
+                    <button type="button" class="carousel-btn carousel-pause" id="skills-pause" aria-controls="skills-track">Пауза</button>
+                    <button type="button" class="carousel-btn" id="skills-next" aria-label="Следующий навык" aria-controls="skills-track">→</button>
                 </div>
             </div>
         </section>
