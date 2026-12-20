@@ -1,0 +1,14 @@
+{
+  "name": "web-kemsu-portfolio",
+  "version": "1.0.0",
+  "description": "Adaptive portfolio with jQuery and Sass",
+  "scripts": {
+    "sass:dev": "sass --watch scss/main.scss:dist/css/main.css",
+    "build": "sass --no-source-map --style=compressed scss/main.scss:dist/css/main.css"
+  },
+  "author": "Симонова Марина Евгеньевна",
+  "private": true,
+  "devDependencies": {
+    "sass": "1.97.3"
+  }
+}
