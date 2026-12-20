@@ -1,132 +1,225 @@
-$(document).ready(function () {
-    $('#hamburger-btn').on('click', function () {
-        $('#main-nav').slideToggle(300);
+$(document).ready(function() {
+    const $portfolioContainer = $('#portfolio-container');
+
+    if ($portfolioContainer.length > 0) {
+        $.getJSON('data/portfolio.json')
+            .done(function(data) {
+                $.each(data, function(index, project) {
+                    const cardHTML = `
+                        <article class="portfolio-card">
+                            <img src="${project.image}" alt="${project.title}" style="width:100%; border-radius:6px; margin-bottom:15px;">
+                            <div class="card-content">
+                                <h3>${project.title}</h3>
+                                <p>${project.description}</p>
+                                <a href="${project.link}" target="_blank" class="project-link">GitHub репозиторий →</a>
+                            </div>
+                        </article>
+                    `;
+                    $(cardHTML).hide().appendTo($portfolioContainer).delay(200 * index).fadeIn(500, updateNavigation);
+                });
+            })
+            .fail(function(jqxhr, textStatus, error) {
+                console.error("Ошибка загрузки JSON:", textStatus, error);
+                $portfolioContainer.html('<p style="color:#d9534f; font-weight:bold; padding: 20px;">Ошибка загрузки работ! Пожалуйста, запустите проект через Live Server в VS Code, иначе браузер блокирует загрузку файлов.</p>');
+                updateNavigation();
+            });
+    }
+
+    const $window = $(window);
+    const $header = $('.header');
+    const $hamburger = $('#hamburger-btn');
+    const $mainNav = $('#main-nav');
+    const $navLinks = $mainNav.find('a');
+    const mobileMenu = window.matchMedia('(max-width: 767px)');
+    const $scrollTopBtn = $('#scrollTopBtn');
+    let scrollButtonVisible = false;
+
+    $hamburger.on('click', function() {
+        const isOpen = $hamburger.attr('aria-expanded') === 'true';
+        $mainNav.stop(true, true).slideToggle(300);
+        $hamburger.attr('aria-expanded', String(!isOpen));
     });
 
-    $('.nav-link, #openModalBtn').on('click', function () {
-        if ($(window).width() <= 767) {$('#main-nav').slideUp(300);
+    function closeMenu() {
+        if (mobileMenu.matches) {
+            $mainNav.stop(true, true).slideUp(300);
+            $hamburger.attr('aria-expanded', 'false');
         }
+    }
+
+    mobileMenu.addEventListener('change', function() {
+        $mainNav.stop(true, true).css('display', '');
+        $hamburger.attr('aria-expanded', 'false');
+        updateNavigation();
     });
 
-    $(window).resize(function() {
-        if ($(window).width() > 767) {
-            $('#main-nav').css('display', ''); 
-        } else {
-            if (!$('#main-nav').is(':visible')) {
-                $('#main-nav').hide();
-            }
-        }
-    });
-
-    $('a.nav-link').on('click', function (e) {
-        if (this.hash !== "") {
-            e.preventDefault();
-            let hash = this.hash;
-            $('html, body').animate({ scrollTop:$(hash).offset().top - 80 }, 800);
-        }
-    });
-
-    $(window).on('scroll', function () {
-        let scrollPos = $(document).scrollTop() + 100;
-        $('nav a.nav-link').each(function () {
-            let currLink = $(this);
-            let refElement = $(currLink.attr('href'));
-            if (refElement.length && refElement.position().top <= scrollPos && refElement.position().top + refElement.height() > scrollPos) {
-                $('nav a.nav-link').removeClass('active');
-                currLink.addClass('active');
-            }
-        });
-    });
-
-    $(window).on('scroll', function () {
-        if ($(this).scrollTop() > 300) {$('#scrollTopBtn').fadeIn();
-        } else {
-            $('#scrollTopBtn').fadeOut();
-        }
-    });
-
-    $('#scrollTopBtn').on('click', function () {
-        $('html, body').animate({ scrollTop: 0 }, 800);
-        return false;
-    });
-
-    $('#openModalBtn').on('click', function () {
-        $('#contactModal').fadeIn(300);
-    });
-
-    $('.close-btn, .modal').on('click', function (e) {
-        if (e.target === this) {
-            $('#contactModal').fadeOut(300);
-            $('#formResponse').hide();
-        }
-    });
-
-    $('#feedbackForm').on('submit', function (e) {
-        e.preventDefault();
-        
-        let name = $('#name').val().trim();
-        let email = $('#email').val().trim();
-        let message = $('#message').val().trim();
-
-        if (name === "" || email === "" || message === "") {
-            alert("Пожалуйста, заполните все обязательные поля.");
+    $navLinks.on('click', function(e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
             return;
         }
 
-        let $btn = $(this).find('.submit-btn');$btn.text('Отправка...').prop('disabled', true);
+        e.preventDefault();
+        closeMenu();
+        const $section = $(this.hash);
+        const target = $section.offset().top - $header.outerHeight() - 20;
 
-        $.ajax({
-            url: 'https://jsonplaceholder.typicode.com/posts',
-            method: 'POST',
-            data: { name: name, email: email, message: message },
-            success: function () {
-                $('#formResponse').text('Сообщение успешно отправлено!').css('color', '#785873').slideDown();
-                $('#feedbackForm')[0].reset();
-            },
-            error: function () {
-                $('#formResponse').text('Произошла ошибка при отправке.').css('color', 'red').slideDown();
-            },
-            complete: function () {
-                $btn.text('Отправить форму').prop('disabled', false);
+        if (window.location.hash !== this.hash) {
+            window.history.pushState(null, '', this.hash);
+        }
+
+        $('html, body').stop(true).animate({ scrollTop: target }, 600);
+    });
+
+    function updateNavigation() {
+        const scrollTop = $window.scrollTop();
+        const headerOffset = $header.outerHeight() + 25;
+        let $activeLink = $();
+
+        $navLinks.each(function() {
+            if ($(this.hash).offset().top <= scrollTop + headerOffset) {
+                $activeLink = $(this);
             }
+        });
+
+        if (scrollTop > 0 && scrollTop + $window.height() >= $(document).height() - 2) {
+            $activeLink = $navLinks.last();
+        }
+
+        $navLinks.not($activeLink).removeClass('active').removeAttr('aria-current');
+        $activeLink.addClass('active').attr('aria-current', 'location');
+
+        const shouldShowButton = scrollTop > 300;
+        if (shouldShowButton !== scrollButtonVisible) {
+            scrollButtonVisible = shouldShowButton;
+            $scrollTopBtn.stop(true, true).fadeToggle(300);
+        }
+    }
+
+    $window.on('scroll resize load', updateNavigation);
+    updateNavigation();
+
+    $scrollTopBtn.on('click', function() {
+        closeMenu();
+        if (window.location.hash) {
+            window.history.pushState(null, '', window.location.pathname + window.location.search);
+        }
+        $('html, body').stop(true).animate({ scrollTop: 0 }, 600);
+    });
+
+    const $modal = $('#contactModal');
+    const $openBtn = $('#openModalBtn');
+    const $closeBtn = $modal.find('.close-btn');
+    const $form = $('#feedbackForm');
+    const $fields = $form.find('input, textarea');
+    const $submitBtn = $form.find('.submit-btn');
+    const $formResponse = $('#formResponse');
+
+    $openBtn.on('click', function() {
+        $modal.stop(true, true);
+        if (!$submitBtn.prop('disabled')) {
+            $formResponse.stop(true, true).hide();
+            $fields.removeAttr('aria-invalid');
+        }
+        $('body').addClass('modal-open');
+        $modal.fadeIn(300, function() {
+            $fields.first().trigger('focus');
         });
     });
 
-    $.getJSON('data/portfolio.json', function (data) {
-        let $container =$('#portfolio-container');
-        
-        $.each(data, function (index, project) {
-            let cardHTML = `
-                <article class="portfolio-card" style="display:none;">
-                    <h3>${project.title}</h3>
-                    <p>${project.description}</p>
-                    <a href="${project.link}" target="_blank" class="project-link">GitHub репозиторий →</a>
-                </article>
-            `;
-            $container.append(cardHTML);
+    function closeModal() {
+        $modal.stop(true, true).fadeOut(300, function() {
+            $('body').removeClass('modal-open');
+            $openBtn.trigger('focus');
         });
+    }
 
-        $('.portfolio-card').each(function(i) {$(this).delay(200 * i).fadeIn(500);
-        });
+    $closeBtn.on('click', closeModal);
+    $modal.on('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
 
-        function moveNext() {
-            let firstCard = $('.portfolio-card').first();
-            firstCard.fadeOut(200, function() {
-                firstCard.appendTo('#portfolio-container').fadeIn(200);
-            });
+    $(document).on('keydown', function(e) {
+        if (!$modal.is(':visible')) {
+            if (e.key === 'Escape' && $hamburger.attr('aria-expanded') === 'true') {
+                closeMenu();
+                $hamburger.trigger('focus');
+            }
+            return;
         }
 
-        function movePrev() {
-            let lastCard = $('.portfolio-card').last();
-            lastCard.fadeOut(200, function() {
-                lastCard.prependTo('#portfolio-container').fadeIn(200);
-            });
+        if (e.key === 'Escape') {
+            closeModal();
+        } else if (e.key === 'Tab') {
+            const $focusable = $modal.find('button, input, textarea').filter(':enabled');
+            const first = $focusable.first()[0];
+            const last = $focusable.last()[0];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    function showFormResponse(message, status) {
+        $formResponse.stop(true, true).removeClass('success error').addClass(status).text(message).fadeIn(200);
+    }
+
+    $fields.on('input', function() {
+        $(this).removeAttr('aria-invalid');
+        $formResponse.stop(true, true).hide();
+    });
+
+    $form.on('submit', function(e) {
+        e.preventDefault();
+        if ($submitBtn.prop('disabled')) {
+            return;
         }
 
-        $('.next-btn').on('click', moveNext);
-        $('.prev-btn').on('click', movePrev);
+        $formResponse.stop(true, true).hide();
+        $fields.removeAttr('aria-invalid');
+        $fields.each(function() {
+            this.value = this.value.trim();
+        });
 
-    }).fail(function() {
-        console.error("Не удалось загрузить данные из portfolio.json. Проверьте правильность пути или запустите проект через Live Server.");
+        const invalidField = $fields.filter(function() {
+            return !this.validity.valid;
+        }).first();
+
+        if (invalidField.length) {
+            const field = invalidField[0];
+            const message = field.validity.valueMissing
+                ? 'Пожалуйста, заполните поле «' + invalidField.attr('aria-label') + '».'
+                : 'Пожалуйста, введите корректный Email.';
+            invalidField.attr('aria-invalid', 'true').trigger('focus');
+            showFormResponse(message, 'error');
+            return;
+        }
+
+        $fields.prop('readOnly', true);
+        $submitBtn.prop('disabled', true).text('Отправка...');
+
+        // Тестовый POST имитирует отправку без передачи личных данных сервису.
+        $.ajax({
+            url: 'https://jsonplaceholder.typicode.com/posts',
+            method: 'POST',
+            data: { name: 'Demo', email: 'demo@example.com', message: 'Test feedback' },
+            timeout: 10000
+        })
+            .done(function() {
+                $form[0].reset();
+                showFormResponse('Демонстрационная отправка выполнена успешно!', 'success');
+            })
+            .fail(function() {
+                showFormResponse('Не удалось отправить форму. Попробуйте ещё раз.', 'error');
+            })
+            .always(function() {
+                $fields.prop('readOnly', false);
+                $submitBtn.prop('disabled', false).text('Отправить форму');
+            });
     });
 });
