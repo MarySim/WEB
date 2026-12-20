@@ -1,0 +1,33 @@
+@use '../utils' as u;
+
+.carousel {
+    &__track {
+        display: flex;
+        gap: u.rem(u.$space-20);
+        overflow: hidden;
+    }
+
+    &__slide {
+        flex: 0 0 100%;
+        min-width: 0;
+        overflow-wrap: break-word;
+
+        @include u.respond-to(tablet) {
+            flex-basis: calc((100% - #{u.rem(u.$space-20)}) / 2);
+        }
+    }
+
+    &__controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: u.rem(u.$space-6);
+        flex-wrap: wrap;
+        margin-top: u.rem(u.$space-20);
+
+        @include u.respond-to(tablet) {
+            gap: u.rem(u.$space-15);
+            flex-wrap: nowrap;
+        }
+    }
+}

@@ -1,0 +1,46 @@
+@use '../utils' as u;
+
+.form {
+    display: grid;
+    gap: u.rem(u.$space-15);
+
+    &__field {
+        width: 100%;
+        min-width: 0;
+        padding: u.rem(u.$space-10) u.rem(u.$space-12);
+        border: u.$border-width solid var(--color-border);
+        border-radius: u.rem(u.$radius-small);
+        background: var(--color-surface);
+        color: var(--color-text);
+        font: inherit;
+        font-size: u.rem(u.$text-control);
+
+        &--message {
+            resize: vertical;
+        }
+
+        &[aria-invalid='true'] {
+            border-color: var(--color-error);
+        }
+    }
+
+    &__note {
+        margin: u.rem(u.$space-12) 0 0;
+        font-size: u.rem(u.$text-small);
+        color: var(--color-muted);
+    }
+
+    &__response {
+        display: none;
+        margin-top: u.rem(u.$space-15);
+        font-size: u.rem(u.$text-control);
+
+        &[data-status='success'] {
+            color: var(--color-primary);
+        }
+
+        &[data-status='error'] {
+            color: var(--color-error);
+        }
+    }
+}

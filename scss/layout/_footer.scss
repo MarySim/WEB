@@ -1,0 +1,18 @@
+@use '../utils' as u;
+
+.footer {
+    background: var(--color-chrome);
+    color: var(--color-header-text);
+    text-align: center;
+    padding: u.rem(u.$space-20) u.rem(u.$space-40);
+    display: flex;
+    flex-direction: column;
+    gap: u.rem(u.$space-10);
+    justify-content: space-between;
+    align-items: center;
+
+    @include u.respond-to(tablet) {
+        flex-direction: row;
+        gap: normal;
+    }
+}
