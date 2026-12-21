@@ -1,4 +1,25 @@
 $(document).ready(function() {
+    const $themeToggle = $('[data-theme-toggle]');
+
+    function updateThemeButton() {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        $themeToggle.attr('aria-pressed', String(dark))
+            .attr('aria-label', dark ? 'Светлая тема' : 'Тёмная тема')
+            .text(dark ? '☀' : '☾');
+    }
+
+    $themeToggle.on('click', function() {
+        const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        try {
+            localStorage.setItem('portfolio-theme', theme);
+        } catch (error) {
+            // Переключение работает и при недоступном хранилище.
+        }
+        updateThemeButton();
+    });
+    updateThemeButton();
+
     const $portfolioContainer = $('#portfolio-container');
 
     if ($portfolioContainer.length > 0) {
@@ -6,12 +27,12 @@ $(document).ready(function() {
             .done(function(data) {
                 $.each(data, function(index, project) {
                     const cardHTML = `
-                        <article class="portfolio-card">
-                            <img src="${project.image}" alt="${project.title}" style="width:100%; border-radius:6px; margin-bottom:15px;">
-                            <div class="card-content">
-                                <h3>${project.title}</h3>
-                                <p>${project.description}</p>
-                                <a href="${project.link}" target="_blank" class="project-link">GitHub репозиторий →</a>
+                        <article class="card">
+                            <img class="card__image" src="${project.image}" alt="${project.title}">
+                            <div>
+                                <h3 class="card__title">${project.title}</h3>
+                                <p class="section__text">${project.description}</p>
+                                <a href="${project.link}" target="_blank" class="card__link">GitHub репозиторий →</a>
                             </div>
                         </article>
                     `;
@@ -20,16 +41,16 @@ $(document).ready(function() {
             })
             .fail(function(jqxhr, textStatus, error) {
                 console.error("Ошибка загрузки JSON:", textStatus, error);
-                $portfolioContainer.html('<p style="color:#d9534f; font-weight:bold; padding: 20px;">Ошибка загрузки работ! Пожалуйста, запустите проект через Live Server в VS Code, иначе браузер блокирует загрузку файлов.</p>');
+                $portfolioContainer.html('<p class="section__text portfolio__error">Ошибка загрузки работ! Пожалуйста, запустите проект через Live Server в VS Code, иначе браузер блокирует загрузку файлов.</p>');
                 updateNavigation();
             });
     }
 
     const $window = $(window);
-    const $header = $('.header');
+    const $header = $('[data-header]');
     const $hamburger = $('#hamburger-btn');
     const $mainNav = $('#main-nav');
-    const $navLinks = $mainNav.find('a');
+    const $navLinks = $mainNav.find('[data-nav-link]');
     const mobileMenu = window.matchMedia('(max-width: 767px)');
     const $scrollTopBtn = $('#scrollTopBtn');
     let scrollButtonVisible = false;
@@ -85,8 +106,8 @@ $(document).ready(function() {
             $activeLink = $navLinks.last();
         }
 
-        $navLinks.not($activeLink).removeClass('active').removeAttr('aria-current');
-        $activeLink.addClass('active').attr('aria-current', 'location');
+        $navLinks.not($activeLink).removeAttr('aria-current');
+        $activeLink.attr('aria-current', 'location');
 
         const shouldShowButton = scrollTop > 300;
         if (shouldShowButton !== scrollButtonVisible) {
@@ -106,7 +127,7 @@ $(document).ready(function() {
         $('html, body').stop(true).animate({ scrollTop: 0 }, 600);
     });
 
-    const $carousel = $('.skills-carousel');
+    const $carousel = $('[data-carousel]');
     const $skillsTrack = $('#skills-track');
     const $pauseCarousel = $('#skills-pause');
     let carouselPaused = false;
@@ -155,10 +176,10 @@ $(document).ready(function() {
 
     const $modal = $('#contactModal');
     const $openBtn = $('#openModalBtn');
-    const $closeBtn = $modal.find('.close-btn');
+    const $closeBtn = $modal.find('[data-modal-close]');
     const $form = $('#feedbackForm');
     const $fields = $form.find('input, textarea');
-    const $submitBtn = $form.find('.submit-btn');
+    const $submitBtn = $form.find('[type="submit"]');
     const $formResponse = $('#formResponse');
 
     $openBtn.on('click', function() {
@@ -167,7 +188,7 @@ $(document).ready(function() {
             $formResponse.stop(true, true).hide();
             $fields.removeAttr('aria-invalid');
         }
-        $('body').addClass('modal-open');
+        $('body').addClass('page--modal-open');
         $modal.fadeIn(300, function() {
             $fields.first().trigger('focus');
         });
@@ -175,7 +196,7 @@ $(document).ready(function() {
 
     function closeModal() {
         $modal.stop(true, true).fadeOut(300, function() {
-            $('body').removeClass('modal-open');
+            $('body').removeClass('page--modal-open');
             $openBtn.trigger('focus');
         });
     }
@@ -213,7 +234,7 @@ $(document).ready(function() {
     });
 
     function showFormResponse(message, status) {
-        $formResponse.stop(true, true).removeClass('success error').addClass(status).text(message).fadeIn(200);
+        $formResponse.stop(true, true).attr('data-status', status).text(message).fadeIn(200);
     }
 
     $fields.on('input', function() {

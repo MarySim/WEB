@@ -1,0 +1,15 @@
+@use '../utils' as u;
+
+@font-face {
+    font-family: 'Leotaro Regular';
+    src: url(u.$font-file) format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+.page {
+    font-family: u.$font-body;
+    font-weight: u.$weight-normal;
+    font-style: normal;
+}

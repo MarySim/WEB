@@ -1,0 +1,91 @@
+@use '../utils' as u;
+
+.header {
+    background: var(--color-chrome);
+    color: var(--color-header-text);
+    padding: u.rem(u.$space-15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: u.rem(u.$space-15);
+    column-gap: u.rem(u.$space-10);
+    position: sticky;
+    top: 0;
+    z-index: u.$header-layer;
+
+    &__logo {
+        font-family: u.$font-heading;
+        font-size: u.rem(u.$text-control);
+
+        @include u.respond-to(mobile) {
+            white-space: nowrap;
+        }
+    }
+
+    @include u.respond-to(tablet) {
+        padding: u.rem(u.$space-20);
+        gap: normal;
+        column-gap: u.rem(u.$space-12);
+
+        &__logo {
+            font-size: u.rem(u.$text-logo);
+        }
+    }
+
+    @include u.respond-to(desktop) {
+        padding: u.rem(u.$space-20) u.rem(u.$space-40);
+    }
+}
+
+.nav {
+    display: none;
+    gap: u.rem(u.$space-12);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: u.rem(u.$space-8) u.rem(u.$space-15) u.rem(u.$space-15);
+    background: var(--color-chrome);
+    box-shadow: 0 u.rem(u.$space-4) u.rem(u.$space-8) var(--color-shadow-menu);
+
+    &__link {
+        display: block;
+        padding: u.rem(u.$space-10) 0;
+        text-align: center;
+        color: var(--color-header-text);
+        text-decoration: none;
+        font-size: u.rem(u.$text-medium);
+        font-family: u.$font-heading;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        &[aria-current='location'] {
+            text-decoration: underline;
+            text-underline-offset: u.rem(u.$space-6);
+            color: var(--color-active-link);
+        }
+    }
+
+    @include u.respond-to(tablet) {
+        display: flex;
+        position: static;
+        padding: 0;
+        background: var(--color-transparent);
+        box-shadow: none;
+
+        &__link {
+            padding: 0;
+            text-align: start;
+        }
+    }
+
+    @include u.respond-to(desktop) {
+        gap: u.rem(u.$space-20);
+
+        &__link {
+            font-size: u.rem(u.$text-control);
+        }
+    }
+}

@@ -4,34 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Портфолио — Марина Симонова</title>
-    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="dist/css/main.css" />
     <link rel="shortcut icon" href="images/icon.png" type="image/x-icon" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <header class="header">
-        <div class="logo">Марина Симонова</div>
-        <button type="button" id="hamburger-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Меню навигации">☰</button>
+<body class="page">
+    <header class="header" data-header>
+        <div class="header__logo">Марина Симонова</div>
+        <button type="button" class="button button--menu" id="hamburger-btn" aria-controls="main-nav" aria-expanded="false" aria-label="Меню навигации">☰</button>
         <nav class="nav" id="main-nav" aria-label="Основная навигация">
-            <a href="#about">Обо мне</a>
-            <a href="#skills">Навыки</a>
-            <a href="#portfolio">Портфолио</a>
-            <a href="#contacts">Контакты</a>
+            <a class="nav__link" href="#about" data-nav-link>Обо мне</a>
+            <a class="nav__link" href="#skills" data-nav-link>Навыки</a>
+            <a class="nav__link" href="#portfolio" data-nav-link>Портфолио</a>
+            <a class="nav__link" href="#contacts" data-nav-link>Контакты</a>
         </nav>
+        <button type="button" class="button button--theme" data-theme-toggle aria-label="Тёмная тема" aria-pressed="false">☾</button>
     </header>
 
     <main class="main">
         <section class="hero">
-            <img src="images/photo.jpg" alt="Личная аватарка" />
-            <h1>Марина Симонова</h1>
-            <p class="hero-subtitle">IT-разработчик & студентка 3 курса КемГУ</p>
+            <img class="hero__photo" src="images/photo.jpg" alt="Личная аватарка" />
+            <h1 class="hero__title">Марина Симонова</h1>
+            <p class="hero__subtitle">IT-разработчик & студентка 3 курса КемГУ</p>
         </section>
 
-        <section class="block" id="about">
-            <h2>Обо мне</h2>
-            <p>
+        <section class="section" id="about">
+            <h2 class="section__title">Обо мне</h2>
+            <p class="section__text">
                 Меня зовут Марина Симонова, я студентка 3 курса направления IT в КемГУ. 
                 Увлекаюсь веб-разработкой, создаю адаптивные интерфейсы, работаю с базами данных 
                 и пишу приложения на JavaScript и React. Стремлюсь создавать чистые, поддерживаемые 
@@ -39,47 +41,47 @@
             </p>
         </section>
 
-        <section class="block skills" id="skills">
-            <h2>Мои навыки</h2>
-            <div class="skills-carousel" role="group" aria-label="Карусель навыков">
-                <div class="skills-grid" id="skills-track">
-                    <div class="skill-card">
+        <section class="section" id="skills">
+            <h2 class="section__title">Мои навыки</h2>
+            <div class="carousel" data-carousel role="group" aria-label="Карусель навыков">
+                <div class="carousel__track" id="skills-track">
+                    <div class="card carousel__slide">
                         <h3>Frontend</h3>
-                        <p>HTML5, CSS3, JavaScript (ES6+), React, TypeScript, BEM, Flexbox, Grid</p>
+                        <p class="section__text">HTML5, CSS3, JavaScript (ES6+), React, TypeScript, BEM, Flexbox, Grid</p>
                     </div>
-                    <div class="skill-card">
+                    <div class="card carousel__slide">
                         <h3>Инструменты & БД</h3>
-                        <p>Git, GitHub, VS Code, MongoDB, NoSQL, REST API</p>
+                        <p class="section__text">Git, GitHub, VS Code, MongoDB, NoSQL, REST API</p>
                     </div>
-                    <div class="skill-card">
+                    <div class="card carousel__slide">
                         <h3>Принципы разработки</h3>
-                        <p>SOLID, DRY, KISS, YAGNI, семантическая верстка</p>
+                        <p class="section__text">SOLID, DRY, KISS, YAGNI, семантическая верстка</p>
                     </div>
                 </div>
-                <div class="carousel-controls">
-                    <button type="button" class="carousel-btn" id="skills-prev" aria-label="Предыдущий навык" aria-controls="skills-track">←</button>
-                    <button type="button" class="carousel-btn carousel-pause" id="skills-pause" aria-controls="skills-track">Пауза</button>
-                    <button type="button" class="carousel-btn" id="skills-next" aria-label="Следующий навык" aria-controls="skills-track">→</button>
+                <div class="carousel__controls">
+                    <button type="button" class="button button--primary button--small" id="skills-prev" aria-label="Предыдущий навык" aria-controls="skills-track">←</button>
+                    <button type="button" class="button button--primary button--small button--text" id="skills-pause" aria-controls="skills-track">Пауза</button>
+                    <button type="button" class="button button--primary button--small" id="skills-next" aria-label="Следующий навык" aria-controls="skills-track">→</button>
                 </div>
             </div>
         </section>
 
-        <section class="block portfolio" id="portfolio">
-            <h2>Примеры работ</h2>
-            <div class="portfolio-grid" id="portfolio-container"></div>
+        <section class="section portfolio" id="portfolio">
+            <h2 class="section__title">Примеры работ</h2>
+            <div class="portfolio__grid" id="portfolio-container"></div>
         </section>
 
-        <section class="block contacts" id="contacts">
-            <h2>Контакты</h2>
-            <div class="contacts-wrapper">
-                <div class="contacts-info">
-                    <p><strong>Вуз:</strong> КемГУ, IT-направление (3 курс)</p>
-                    <p><strong>GitHub:</strong> <a href="https://github.com/MarySim" target="_blank" style="color: #785873;">github.com/MarySim</a></p>
-                    <p><strong>Telegram / Email:</strong> доступны по запросу в репозиториях</p>
+        <section class="section contacts" id="contacts">
+            <h2 class="section__title">Контакты</h2>
+            <div class="contacts__wrapper">
+                <div>
+                    <p class="section__text"><strong>Вуз:</strong> КемГУ, IT-направление (3 курс)</p>
+                    <p class="section__text"><strong>GitHub:</strong> <a class="contacts__link" href="https://github.com/MarySim" target="_blank">github.com/MarySim</a></p>
+                    <p class="section__text"><strong>Telegram / Email:</strong> доступны по запросу в репозиториях</p>
                 </div>
-                <div class="contacts-action">
+                <div class="contacts__action">
                     <h3>Давайте сотрудничать!</h3>
-                    <button id="openModalBtn" class="contact-btn">Написать мне</button>
+                    <button type="button" id="openModalBtn" class="button button--primary button--contact">Написать мне</button>
                 </div>
             </div>
         </section>
@@ -90,21 +92,21 @@
     </footer>
 
     <div id="contactModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
-        <div class="modal-content">
-            <button type="button" class="close-btn" aria-label="Закрыть окно">&times;</button>
-            <h2 id="contactModalTitle">Связаться со мной</h2>
-            <form id="feedbackForm" novalidate>
-                <input type="text" id="name" name="name" placeholder="Ваше имя" aria-label="Ваше имя" autocomplete="name" required>
-                <input type="email" id="email" name="email" placeholder="Ваш Email" aria-label="Ваш Email" autocomplete="email" required>
-                <textarea id="message" name="message" rows="4" placeholder="Ваше сообщение" aria-label="Ваше сообщение" required></textarea>
-                <button type="submit" class="submit-btn">Отправить форму</button>
+        <div class="modal__content">
+            <button type="button" class="modal__close" data-modal-close aria-label="Закрыть окно">&times;</button>
+            <h2 class="modal__title" id="contactModalTitle">Связаться со мной</h2>
+            <form class="form" id="feedbackForm" novalidate>
+                <input class="form__field" type="text" id="name" name="name" placeholder="Ваше имя" aria-label="Ваше имя" autocomplete="name" required>
+                <input class="form__field" type="email" id="email" name="email" placeholder="Ваш Email" aria-label="Ваш Email" autocomplete="email" required>
+                <textarea class="form__field form__field--message" id="message" name="message" rows="4" placeholder="Ваше сообщение" aria-label="Ваше сообщение" required></textarea>
+                <button type="submit" class="button button--primary button--submit">Отправить форму</button>
             </form>
-            <p class="form-note">Демонстрационная форма. Реальные сообщения не отправляются.</p>
-            <div id="formResponse" role="status" aria-live="polite"></div>
+            <p class="form__note">Демонстрационная форма. Реальные сообщения не отправляются.</p>
+            <div class="form__response" id="formResponse" role="status" aria-live="polite"></div>
         </div>
     </div>
 
-    <button type="button" id="scrollTopBtn" title="Наверх" aria-label="Наверх">&#8593;</button>
+    <button type="button" class="button button--primary button--scroll-top" id="scrollTopBtn" title="Наверх" aria-label="Наверх">&#8593;</button>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="js/script.js"></script>
 </body>

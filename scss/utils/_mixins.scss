@@ -1,0 +1,18 @@
+@use 'sass:map';
+@use 'variables' as vars;
+
+@mixin respond-to($breakpoint) {
+    @if not map.has-key(vars.$breakpoints, $breakpoint) {
+        @error 'Unknown breakpoint: #{$breakpoint}';
+    }
+
+    @media screen and (min-width: map.get(vars.$breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+@mixin theme-variables($palette) {
+    @each $name, $value in $palette {
+        --color-#{$name}: #{$value};
+    }
+}

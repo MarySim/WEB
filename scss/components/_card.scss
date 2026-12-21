@@ -1,0 +1,42 @@
+@use '../utils' as u;
+
+.card {
+    background: var(--color-card);
+    padding: u.rem(u.$space-20);
+    border-radius: u.rem(u.$radius-control);
+    border: u.$border-width solid var(--color-border);
+
+    &__image {
+        width: 100%;
+        height: u.rem(u.$project-image-height);
+        object-fit: cover;
+        border-radius: u.rem(u.$radius-small);
+        margin-bottom: u.rem(u.$space-15);
+    }
+
+    &__title {
+        margin: u.rem(u.$space-10) 0 u.rem(u.$space-5);
+        font-family: u.$font-heading;
+        font-size: u.rem(u.$text-large);
+        color: var(--color-primary);
+    }
+
+    &__link {
+        display: inline-block;
+        margin-top: u.rem(u.$space-15);
+        color: var(--color-primary);
+        text-decoration: none;
+        font-weight: u.$weight-bold;
+        font-size: u.rem(u.$text-medium);
+        transition: opacity u.$transition-fast ease;
+
+        &:visited {
+            color: var(--color-primary);
+        }
+
+        &:hover {
+            text-decoration: underline;
+            opacity: u.$hover-opacity;
+        }
+    }
+}

@@ -1,0 +1,106 @@
+@use '../utils' as u;
+
+.main {
+    max-width: u.$content-width-tablet;
+    margin: u.rem(u.$space-40) auto;
+    padding: u.rem(u.$space-20);
+
+    @include u.respond-to(desktop) {
+        max-width: u.rem(u.$content-width);
+    }
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: u.rem(u.$space-50);
+
+    &__photo {
+        width: u.rem(u.$avatar-size);
+        height: u.rem(u.$avatar-size);
+        border-radius: u.$radius-circle;
+        object-fit: cover;
+        box-shadow: 0 u.rem(u.$space-4) u.rem(u.$space-8) var(--color-shadow);
+    }
+
+    &__title {
+        margin-top: u.rem(u.$space-20);
+        font-size: u.$hero-title-mobile;
+        color: var(--color-text);
+        font-family: u.$font-heading;
+
+        @include u.respond-to(tablet) {
+            font-size: u.$hero-title-desktop;
+        }
+    }
+
+    &__subtitle {
+        font-size: u.rem(u.$text-control);
+        color: var(--color-muted);
+        margin-top: u.rem(u.$space-5);
+    }
+}
+
+.section {
+    background: var(--color-surface);
+    padding: u.rem(u.$space-20);
+    border-radius: u.rem(u.$radius-section);
+    box-shadow: 0 u.rem(u.$space-4) u.rem(u.$space-8) var(--color-shadow);
+    margin-bottom: u.rem(u.$space-30);
+    scroll-margin-top: u.rem(u.$scroll-margin);
+
+    &__title {
+        font-size: u.$title-size;
+        margin-bottom: u.rem(u.$space-20);
+        color: var(--color-primary);
+        font-family: u.$font-heading;
+    }
+
+    &__text {
+        font-size: u.rem(u.$text-large);
+        line-height: u.$body-line-height;
+    }
+
+    @include u.respond-to(tablet) {
+        padding: u.rem(u.$space-30);
+    }
+}
+
+.portfolio {
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: u.rem(u.$space-20);
+
+        @include u.respond-to(tablet) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include u.respond-to(desktop) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &__error {
+        color: var(--color-gallery-error);
+        font-weight: u.$weight-bold;
+        padding: u.rem(u.$space-20);
+    }
+}
+
+.contacts {
+    &__wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: u.rem(u.$space-20);
+    }
+
+    &__action {
+        text-align: right;
+    }
+
+    &__link {
+        color: var(--color-primary);
+    }
+}

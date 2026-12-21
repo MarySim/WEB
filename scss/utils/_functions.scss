@@ -1,0 +1,6 @@
+@use 'sass:math';
+@use 'variables' as vars;
+
+@function rem($px) {
+    @return math.div($px, vars.$root-font-size) * 1rem;
+}

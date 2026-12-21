@@ -1,0 +1,59 @@
+@use '../utils' as u;
+
+$theme-light: (
+    background: #ddc5d6,
+    surface: #fff,
+    card: #f9f4f8,
+    text: #333,
+    muted: #555,
+    primary: #785873,
+    chrome: #785873,
+    header-text: #fff,
+    primary-hover: #5a4156,
+    on-primary: #fff,
+    active-link: #f5e1ef,
+    border: #e2d2dc,
+    error: #a53d4a,
+    gallery-error: #d9534f,
+    focus: #785873,
+    'transparent': transparent,
+    overlay: rgba(0, 0, 0, 0.6),
+    shadow: rgba(0, 0, 0, 0.1),
+    shadow-menu: rgba(0, 0, 0, 0.15),
+    shadow-modal: rgba(0, 0, 0, 0.2),
+    shadow-scroll: rgba(0, 0, 0, 0.3),
+);
+
+:root {
+    color-scheme: light;
+    @include u.theme-variables($theme-light);
+}
+
+$theme-dark: (
+    background: #211b24,
+    surface: #302734,
+    card: #3c3040,
+    text: #f3e8f1,
+    muted: #d3bfd0,
+    primary: #d2a7c8,
+    chrome: #62485e,
+    header-text: #f3e8f1,
+    primary-hover: #b98db0,
+    on-primary: #211b24,
+    active-link: #fff,
+    border: #70566c,
+    error: #ffabb7,
+    gallery-error: #ffabb7,
+    focus: #e9c3e1,
+    'transparent': transparent,
+    overlay: rgba(0, 0, 0, 0.75),
+    shadow: rgba(0, 0, 0, 0.25),
+    shadow-menu: rgba(0, 0, 0, 0.35),
+    shadow-modal: rgba(0, 0, 0, 0.4),
+    shadow-scroll: rgba(0, 0, 0, 0.45),
+);
+
+[data-theme='dark'] {
+    color-scheme: dark;
+    @include u.theme-variables($theme-dark);
+}

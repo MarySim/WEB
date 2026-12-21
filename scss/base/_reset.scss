@@ -1,0 +1,13 @@
+* {
+    box-sizing: border-box;
+}
+
+.page {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+
+    &--modal-open {
+        overflow: hidden;
+    }
+}
